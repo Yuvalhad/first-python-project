@@ -1,37 +1,81 @@
-import random
+"""Spotify Squat Alarm — command-line entry point.
 
-def number_guessing_game():
-    # Generate a random number between 1 and 100
-    secret_number = random.randint(1, 100)
-    attempts = 0
-    max_attempts = 7
+Examples:
+    # Ring right now, 15 squats to silence it:
+    python main.py
 
-    print("Welcome to the Number Guessing Game! 🎮")
-    print(f"I'm thinking of a number between 1 and 100. You have {max_attempts} attempts!")
+    # Ring at 07:30, require 20 squats:
+    python main.py --time 07:30 --reps 20
 
-    while attempts < max_attempts:
-        try:
-            # Get the player's guess
-            guess = int(input("\nEnter your guess: "))
-            attempts += 1
+    # Headless (no preview window), useful on a server/Raspberry Pi:
+    python main.py --no-window
+"""
 
-            # Check the guess
-            if guess < secret_number:
-                print("Too low! 👆")
-            elif guess > secret_number:
-                print("Too high! 👇")
-            else:
-                print(f"\n🎉 Congratulations! You found the number {secret_number} in {attempts} attempts!")
-                return
+from __future__ import annotations
 
-            # Show remaining attempts
-            print(f"Attempts remaining: {max_attempts - attempts}")
+import argparse
+import datetime as dt
 
-        except ValueError:
-            print("Please enter a valid number!")
+from alarm_clock import AlarmConfig, SquatAlarm
 
-    print(f"\nGame Over! 😢 The number was {secret_number}")
+try:
+    from dotenv import load_dotenv
 
-# This block only runs if you execute main.py directly
+    load_dotenv()
+except ImportError:
+    pass  # python-dotenv is optional; env vars can be set by other means.
+
+
+def _parse_time(value: str) -> dt.time:
+    try:
+        return dt.datetime.strptime(value, "%H:%M").time()
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            f"Invalid time {value!r}; expected HH:MM (24-hour), e.g. 07:30."
+        )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="An alarm clock that only stops once you've done your squats."
+    )
+    parser.add_argument(
+        "--time",
+        type=_parse_time,
+        default=None,
+        help="Alarm time as HH:MM (24-hour). Omit to ring immediately.",
+    )
+    parser.add_argument(
+        "--reps",
+        type=int,
+        default=15,
+        help="Number of squats required to stop the alarm (default: 15).",
+    )
+    parser.add_argument(
+        "--camera",
+        type=int,
+        default=0,
+        help="Webcam index to use (default: 0).",
+    )
+    parser.add_argument(
+        "--no-window",
+        action="store_true",
+        help="Run without the camera preview window.",
+    )
+    args = parser.parse_args()
+
+    config = AlarmConfig(
+        alarm_time=args.time,
+        target_reps=args.reps,
+        camera_index=args.camera,
+        show_window=not args.no_window,
+    )
+
+    try:
+        SquatAlarm(config).run()
+    except KeyboardInterrupt:
+        print("\nAlarm cancelled.")
+
+
 if __name__ == "__main__":
-    number_guessing_game()
+    main()
