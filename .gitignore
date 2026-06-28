@@ -169,3 +169,9 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# The Flutter mobile app's source lives under mobile/lib — the Python "lib/"
+# ignore above must not swallow it. (Flutter's own mobile/.gitignore still
+# ignores mobile/build and other generated output.)
+!mobile/lib/
+!mobile/lib/**

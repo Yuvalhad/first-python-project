@@ -1,0 +1,48 @@
+name: squat_alarm
+description: "An alarm clock that plays Spotify and only stops once you've done your squats, counted on-device with computer vision."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Camera feed for the squat counter.
+  camera: ^0.11.0+2
+
+  # On-device pose detection (Google ML Kit) — works on both iOS and Android,
+  # runs locally, no cloud, no cost. This is the "computer vision" piece.
+  google_mlkit_pose_detection: ^0.13.0
+
+  # Control Spotify playback (start/stop) on iOS and Android.
+  spotify_sdk: ^3.0.2
+
+  # Alarm scheduling + the full-screen notification that fires the alarm.
+  flutter_local_notifications: ^17.2.4
+
+  # Timezone handling for exact, daily-repeating alarm scheduling.
+  timezone: ^0.9.4
+  flutter_timezone: ^3.0.1
+
+  # Loud local fallback sound, so the alarm still works if Spotify isn't running.
+  audioplayers: ^6.1.0
+
+  # Runtime permissions (camera, notifications, exact alarms).
+  permission_handler: ^11.3.1
+
+  # Persist the user's alarm settings across restarts.
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

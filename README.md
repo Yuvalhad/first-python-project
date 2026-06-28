@@ -2,10 +2,24 @@
 
 An alarm clock that **refuses to turn off when you wake up**. When it goes off it
 starts blasting music from Spotify — and the only way to silence it is to do
-**15 squats** in front of your webcam. Computer vision counts the reps in real
-time, and the moment you finish, the music stops.
+**15 squats**. Computer vision counts the reps in real time, and the moment you
+finish, the music stops.
 
-## How it works
+## 📱 The mobile app (iPhone + Android) — `mobile/`
+
+The real, cross-platform app lives in **[`mobile/`](mobile/)**. It's a **Flutter**
+app that runs on **both iPhone and Android**, using on-device computer vision
+(Google ML Kit pose detection) to count squats and the Spotify SDK to control
+playback. See **[`mobile/README.md`](mobile/README.md)** for setup and build
+instructions.
+
+## 🐍 Desktop prototype (Python)
+
+The Python files in the repo root are the original **desktop prototype** (webcam
++ MediaPipe + Spotipy). It's a quick way to see the idea working on a computer;
+the mobile app above is the production version.
+
+## How the desktop prototype works
 
 | Component | File | What it does |
 |-----------|------|--------------|
